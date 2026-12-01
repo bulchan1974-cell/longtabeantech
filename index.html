@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>เข้าสู่ระบบ - ปฏิทินกิจกรรมวิทยาลัยเทคนิคนางรอง</title>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <div class="navbar">
+    <h1>ระบบปฏิทินกิจกรรม | วิทยาลัยเทคนิคนางรอง</h1>
+  </div>
+
+  <div class="container">
+    <div class="card auth-box">
+      <div class="tabs">
+        <button class="tab-btn active" id="tab-login" onclick="switchTab('login')">เข้าสู่ระบบ</button>
+        <button class="tab-btn" id="tab-register" onclick="switchTab('register')">ลงทะเบียนใหม่</button>
+      </div>
+
+      <!-- ฟอร์มเข้าสู่ระบบ -->
+      <form id="login-form">
+        <div class="form-group">
+          <label>อีเมล (Email)</label>
+          <input type="email" id="login-email" required placeholder="example@ntc.ac.th">
+        </div>
+        <div class="form-group">
+          <label>รหัสผ่าน (Password)</label>
+          <input type="password" id="login-password" required placeholder="กรอกรหัสผ่าน">
+        </div>
+        <button type="submit" class="btn">เข้าสู่ระบบ</button>
+      </form>
+
+      <!-- ฟอร์มลงทะเบียน -->
+      <form id="register-form" class="hidden">
+        <div class="form-group">
+          <label>รหัสนักศึกษา / รหัสบุคลากร</label>
+          <input type="text" id="reg-id" required placeholder="เช่น 68319010001">
+        </div>
+        <div class="form-group">
+          <label>ชื่อ - นามสกุล</label>
+          <input type="text" id="reg-name" required placeholder="นายสมชาย ใจดี">
+        </div>
+        <div class="form-group">
+          <label>แผนกวิชา / ฝ่ายงาน</label>
+          <select id="reg-dept" required>
+            <option value="">-- เลือกแผนกวิชา --</option>
+            <option value="เทคโนโลยีสารสนเทศ">แผนกวิชาเทคโนโลยีสารสนเทศ</option>
+            <option value="ช่างยนต์">แผนกวิชาช่างยนต์</option>
+            <option value="ช่างไฟฟ้ากำลัง">แผนกวิชาช่างไฟฟ้ากำลัง</option>
+            <option value="ช่างอิเล็กทรอนิกส์">แผนกวิชาช่างอิเล็กทรอนิกส์</option>
+            <option value="การบัญชี">แผนกวิชาการบัญชี</option>
+            <option value="คอมพิวเตอร์ธุรกิจ">แผนกวิชาเทคโนโลยีธุรกิจดิจิทัล</option>
+            <option value="บุคลากร/ผู้ดูแลระบบ">บุคลากร / ครูอาจารย์</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>อีเมล (Email)</label>
+          <input type="email" id="reg-email" required placeholder="example@ntc.ac.th">
+        </div>
+        <div class="form-group">
+          <label>รหัสผ่าน (อย่างน้อย 6 ตัวอักษร)</label>
+          <input type="password" id="reg-password" required minlength="6" placeholder="ตั้งรหัสผ่าน">
+        </div>
+        <button type="submit" class="btn">สมัครสมาชิก</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

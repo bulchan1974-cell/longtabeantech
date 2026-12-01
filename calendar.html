@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ตารางปฏิทินกิจกรรม - วิทยาลัยเทคนิคนางรอง</title>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <div class="navbar">
+    <h1>ปฏิทินกิจกรรมวิทยาลัยเทคนิคนางรอง</h1>
+    <div>
+      <span id="user-display" style="margin-right: 15px;">กำลังโหลด...</span>
+      <button class="btn btn-logout" onclick="logout()">ออกจากระบบ</button>
+    </div>
+  </div>
+
+  <div class="container">
+    <!-- ส่วนเพิ่มกิจกรรม (แสดงเฉพาะสิทธิ์ Admin) -->
+    <div id="admin-panel" class="card hidden">
+      <h3>เพิ่มกิจกรรมใหม่ (สำหรับผู้ดูแลระบบ)</h3>
+      <form id="add-activity-form">
+        <div class="form-group">
+          <label>ชื่อกิจกรรม</label>
+          <input type="text" id="act-name" required placeholder="ระบุชื่อกิจกรรม">
+        </div>
+        <div class="form-group">
+          <label>วันที่จัดกิจกรรม</label>
+          <input type="date" id="act-date" required>
+        </div>
+        <div class="form-group">
+          <label>สถานที่จัดกิจกรรม</label>
+          <input type="text" id="act-location" required placeholder="เช่น หอประชุมวิทยาลัยเทคนิคนางรอง">
+        </div>
+        <div class="form-group">
+          <label>รายละเอียดกิจกรรม</label>
+          <textarea id="act-desc" rows="2" placeholder="รายละเอียดเพิ่มเติม"></textarea>
+        </div>
+        <div class="form-group">
+          <label>สถานะการจัดกิจกรรม</label>
+          <select id="act-status">
+            <option value="กำลังจะจัดขึ้น">กำลังจะจัดขึ้น</option>
+            <option value="กำลังดำเนินการ">กำลังดำเนินการ</option>
+            <option value="เสร็จสิ้นแล้ว">เสร็จสิ้นแล้ว</option>
+          </select>
+        </div>
+        <button type="submit" class="btn">บันทึกกิจกรรม</button>
+      </form>
+    </div>
+
+    <!-- ตารางแสดงผลปฏิทินกิจกรรม -->
+    <div class="card">
+      <h2>ตารางกำหนดการและกิจกรรมประจำปี</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>วันที่จัดกิจกรรม</th>
+            <th>ชื่อกิจกรรม</th>
+            <th>สถานที่</th>
+            <th>รายละเอียด</th>
+            <th>สถานะ</th>
+            <th id="th-action" class="hidden">จัดการ</th>
+          </tr>
+        </thead>
+        <tbody id="activity-list">
+          <tr><td colspan="6" style="text-align:center;">กำลังโหลดข้อมูลกิจกรรม...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
